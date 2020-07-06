@@ -1,4 +1,31 @@
 # Water Shader
+![](https://github.com/Flippo13/WaterShader/blob/master/images/WaterShader.png)
 
 
-**This prototype** is based on the tutorial by ThinMatrix:  https://www.youtube.com/watch?v=HusvGeEDU_U&list=PLRIWtICgwaX23jiqVByUs0bqhnalNTNZh&index=1 , by the blog post by Jay Conrod: https://www.jayconrod.com/posts/34/water-simulation-in-glsl and by the OpenGL Tutorial: https://learnopengl.com/Lighting/Multiple-lights . Build in the mge engine: https://github.com/Flippo13/WaterShader
+
+## Short Explanation
+
+Ever since I learned about shaders I have wanted to write my own water shader. As someone who has been sailing since a young age, the idea of simulating water appealed a lot to me. So I was very happy that I got to do it for this assignment. To make something look like water the main things you need are a plane , reflection, refraction and some moving waves. Both the reflection and refraction are made using FBOs (OpenGl tutorial: https://learnopengl.com/Advanced-OpenGL/Framebuffers). The reflection texture is rendered from a mirrored camera, which is mirrored from the plane. Because the plane object is on the xz plane all that had to be done to mirror the camera is to scale the viewMatrix with a y value of -1. The refraction texture is rendered from the normal camera position. Clip planes are used to render everything above water level from the reflection matrix and under water level for the refraction matrix. Because the 2 textures have to be attached to a FBO the scene gets rendered a total of 3 times. One for the reflection, one for the refraction and the last one that renderers the scene normally. The water animations and waves are done with a duduv map of which the uv coords get updated. With a normal map the water can reflect light. 
+
+**Evaluation Proposal** Implement water and reflection into OpenGL and look into its effect on Frame Time by changing its properties and the scene setup. 
+
+**About rendering water** Water simulation is widely used in video games and film. There are many ways to realistically render water. One example I particular enjoyed learning about was how Nintendo makes used of just scrolling textures to make cheap, but still good looking water in their games; https://www.youtube.com/watch?v=8rCRsOLiO7k&t=652s . 
+Rendering water can also get way more complicated at my graduation company they used Triton to render their water. Which makes very realistic looking ocean water: https://sundog-soft.com/features/ocean-and-water-rendering-with-triton/ .
+
+**This prototype** is based on the tutorial by ThinMatrix:  https://www.youtube.com/watch?v=HusvGeEDU_U&list=PLRIWtICgwaX23jiqVByUs0bqhnalNTNZh&index=1 , by the blog post by Jay Conrod: https://www.jayconrod.com/posts/34/water-simulation-in-glsl, and Lecture 5 from Advanced Tools.  the OpenGL Tutorial: https://learnopengl.com/Lighting/Multiple-lights . Build in the mge engine: https://github.com/Flippo13/WaterShader
+
+# Reflection Point Lights on the Water
+
+
+![](https://github.com/Flippo13/WaterShader/blob/master/images/lightShow.png)
+
+For this test I added more and more point lights to the scene which are each reflected by the water shader and calculated the frame time. The number of lights added follow the Fibonacci sequence. The main I did this was because I figured that it would be easy to see with which number to frame time would go much higher. 
+
+![](https://github.com/Flippo13/WaterShader/blob/master/images/graphLights.png)
+
+In the graph above you can see that the amount of lights has no effect on the frame time until 233 and then you see it spike at 377. I decided to look a bit closer at where exactly the frame time starts to increase. 
+
+![](https://github.com/Flippo13/WaterShader/blob/master/images/graphLightsSweetspot.png)
+
+In the graph above you can see that the frame time stays low up until 250 lights. If you look at the first graph it shows that it hit 4
+
