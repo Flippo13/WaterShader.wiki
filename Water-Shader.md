@@ -27,5 +27,7 @@ In the graph above you can see that the amount of lights has no effect on the fr
 
 ![](https://github.com/Flippo13/WaterShader/blob/master/images/graphLightsSweetspot.png)
 
-In the graph above you can see that the frame time stays low up until 250 lights. If you look at the first graph it shows that it hit 4
+In the graph above you can see that the frame time stays low up until 250 lights. If you look at the first graph it shows that it hit 6 ms at 233 and in this one it kept under 0 until 260. So getting the average frame time from a longer test sessions could be a good idea for a improvement. But this does show that between 233 and 260 is the maximum amount of lights the water can reflect before it really starts impacting the frame rate. 
+
+
 
