@@ -1,7 +1,7 @@
 # Water Shader
 ![](https://github.com/Flippo13/WaterShader/blob/master/images/WaterShader.png)
 
-##Hardware
+## Hardware
 
 * HP Envy 
 * AMD Ryzen 5 2500U Radeon Vega Mobile Gfx
@@ -27,7 +27,7 @@ Rendering water can also get way more complicated at my graduation company they 
 
 ![](https://github.com/Flippo13/WaterShader/blob/master/images/lightShow.png)
 
-For this test I added more and more point lights to the scene which are each reflected by the water shader and calculated the frame time. The frame time is a average amount of the first 16 seconds of rendering the scene. A longer time could be a good way to improve the data, but with the amount of time I had I chose to take the first 16 seconds each test. The number of lights added follow the Fibonacci sequence. The main I did this was because I figured that it would be easy to see with which number the frame time would spike. 
+For this test I added more and more point lights to the scene which are each reflected by the water shader and calculated the frame time. The frame time is a average amount of the first 16 seconds of rendering the scene. A longer time could be a good way to improve the data, but with the amount of time I had I chose to take the first 16 seconds each test. The number of lights added follow the Fibonacci sequence. The main I did this was because I figured that it would be easy to see at which number the frame time would spike. 
 
 ## Analyse
 
@@ -41,7 +41,7 @@ In the graph above you can see that the frame time stays low up until 250 lights
 
 ## Triangle Count Reflection Resolution
 
-This was done with a screen resolution of 1980 x 1080. For this test I checked how adding a large number of triangle impacts the frame time. I also checked per triangle count what the impact on the frame rate is with 3 different settings for the resolution of the reflection shader (256x256 , 800x800 , 1600x1600). The scene consist of 2 planes (one for the water and one for the terrain) with each 2048 triangles. So each test already starts with 4096 triangles. The extra triangles all come from the Suzanna (monkey face) mesh which has 968 triangles. 
+This was done with a screen resolution of 1980 x 1080. For this test I checked how adding a large number of triangle impacts the frame time. I also checked per triangle count what the impact on the frame rate is with 3 different settings for the resolution of the reflection shader (256x256 , 800x800 , 1600x1600). The scene consist of 2 planes (one for the water and one for the terrain) with each 2048 triangles. So each test already starts with 4096 triangles. The extra triangles all come from the Suzanna (monkey face) mesh which has 968 triangles. The refraction resolution is the same as the screen resolution.
 
 ![](https://github.com/Flippo13/WaterShader/blob/master/images/refResCompare.png)
 
