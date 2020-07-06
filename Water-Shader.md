@@ -19,7 +19,7 @@ Rendering water can also get way more complicated at my graduation company they 
 
 ![](https://github.com/Flippo13/WaterShader/blob/master/images/lightShow.png)
 
-For this test I added more and more point lights to the scene which are each reflected by the water shader and calculated the frame time. The number of lights added follow the Fibonacci sequence. The main I did this was because I figured that it would be easy to see with which number to frame time would go much higher. 
+For this test I added more and more point lights to the scene which are each reflected by the water shader and calculated the frame time. The frame time is a average amount of the first 16 seconds of rendering the scene. A longer time could be a good way to improve the data, but with the amount of time I had I chose to take the first 16 seconds each test. The number of lights added follow the Fibonacci sequence. The main I did this was because I figured that it would be easy to see with which number to frame time would go much higher. 
 
 ![](https://github.com/Flippo13/WaterShader/blob/master/images/graphLights.png)
 
