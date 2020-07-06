@@ -1,7 +1,11 @@
 # Water Shader
 ![](https://github.com/Flippo13/WaterShader/blob/master/images/WaterShader.png)
 
+##Hardware
 
+HP Envy 
+AMD Ryzen 5 2500U Radeon Vega Mobile Gfx
+AMD Radeon Vega 8 Graphics
 
 ## Short Explanation
 
@@ -19,7 +23,9 @@ Rendering water can also get way more complicated at my graduation company they 
 
 ![](https://github.com/Flippo13/WaterShader/blob/master/images/lightShow.png)
 
-For this test I added more and more point lights to the scene which are each reflected by the water shader and calculated the frame time. The frame time is a average amount of the first 16 seconds of rendering the scene. A longer time could be a good way to improve the data, but with the amount of time I had I chose to take the first 16 seconds each test. The number of lights added follow the Fibonacci sequence. The main I did this was because I figured that it would be easy to see with which number to frame time would go much higher. 
+For this test I added more and more point lights to the scene which are each reflected by the water shader and calculated the frame time. The frame time is a average amount of the first 16 seconds of rendering the scene. A longer time could be a good way to improve the data, but with the amount of time I had I chose to take the first 16 seconds each test. The number of lights added follow the Fibonacci sequence. The main I did this was because I figured that it would be easy to see with which number the frame time would spike. 
+
+## Analyse
 
 ![](https://github.com/Flippo13/WaterShader/blob/master/images/graphLights.png)
 
@@ -41,9 +47,21 @@ In the image above you can see the effect of increasing the resolution of the re
 
 In the image above you can see how the test is performed. By adding more Suzannas the total amount of triangles increases. 
 
+## Analyse
+
+
 ![](https://github.com/Flippo13/WaterShader/blob/master/images/frameTimePerTrianleCountperRefRes.png)
 
-In the graph above you can see how the frame rate decreases (a higher frame time) with the amount of triangles. There is also a increase of the frame time when you look at the higher resolutions. 
+In the graph above you can see how the frame rate decreases (a higher frame time) with the amount of triangles. There is also a increase of the frame time when you look at the higher resolutions. The frame time is the average frame time from 30 seconds. I did expect to see a exponential increase like with the lights, and looking at the last part it does seem that way. Somewhere between 875,296 triangles and 1,552,869 triangles the frame time starts to increase rapidly. For the future it is a good idea to look at a better way of calculating the average frame time, a few times small spikes happened which gives weird results. 
 
 
+# Improvements
+
+##First Test
+
+To increase the amount of point lights that can be displayed at the same time without it impacting the frame rate, deferred rendering could be a solution: https://learnopengl.com/Advanced-Lighting/Deferred-Shading . 
+
+##Second Test
+
+Batch Rendering would be a good solution to increase the amount of triangles that can be visible at the same time. By implementing batch rendering it is possible to render a large amount of geometry in one draw call, instead of doing a draw call for each object. 
 
