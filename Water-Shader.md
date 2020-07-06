@@ -59,11 +59,11 @@ In the image above you can see how the test is performed. By adding more Suzanna
 In the graph above you can see how the frame rate decreases (a higher frame time) with the amount of triangles. There is also a increase of the frame time when you look at the higher resolutions. The frame time is the average frame time from 30 seconds. I did expect to see a exponential increase like with the lights, and looking at the last part it does seem that way. Somewhere between 875,296 triangles and 1,552,869 triangles the frame time starts to increase rapidly. For the future it is a good idea to look at a better way of calculating the average frame time, a few times small spikes happened which gives weird results. 
 
 
-# Improvements
+# Future Work
 
 ##First Test
 
-To increase the amount of point lights that can be displayed at the same time without it impacting the frame rate, deferred rendering could be a solution: https://learnopengl.com/Advanced-Lighting/Deferred-Shading . It would also be interesting to look at HDR to improve the realism of the lights. https://learnopengl.com/Advanced-Lighting/HDR . 
+To increase the amount of point lights that can be displayed at the same time without it impacting the frame rate, deferred rendering could be a solution: https://learnopengl.com/Advanced-Lighting/Deferred-Shading . It would also be interesting to look at HDR to improve the realism of the lights. https://learnopengl.com/Advanced-Lighting/HDR . I was also planning on adding the refraction depth buffer texture to the shader so I can change to alpha depending on how far a terrain fragment is from the water fragment. But I could not get that to work, just rendering the depth buffer texture displayed a purely white plane, instead of a gradient one like it should. 
 
 ##Second Test
 
