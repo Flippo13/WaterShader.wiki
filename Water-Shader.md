@@ -3,9 +3,9 @@
 
 ##Hardware
 
-HP Envy 
-AMD Ryzen 5 2500U Radeon Vega Mobile Gfx
-AMD Radeon Vega 8 Graphics
+* HP Envy 
+* AMD Ryzen 5 2500U Radeon Vega Mobile Gfx
+* AMD Radeon Vega 8 Graphics
 
 ## Short Explanation
 
@@ -15,6 +15,10 @@ Ever since I learned about shaders I have wanted to write my own water shader. A
 
 **About rendering water** Water simulation is widely used in video games and film. There are many ways to realistically render water. One example I particular enjoyed learning about was how Nintendo makes used of just scrolling textures to make cheap, but still good looking water in their games; https://www.youtube.com/watch?v=8rCRsOLiO7k&t=652s . 
 Rendering water can also get way more complicated at my graduation company they used Triton to render their water. Which makes very realistic looking ocean water: https://sundog-soft.com/features/ocean-and-water-rendering-with-triton/ .
+
+# Resources on Water Shaders
+* Kopeckly K.E. , (2007), Real-time water simulation and rendering using features of the latest OpenGL-capable graphics hardware 
+* Water Rendering in Far Cry 5: https://www.youtube.com/watch?v=4oDtGnQNCx4
 
 **This prototype** is based on the tutorial by ThinMatrix:  https://www.youtube.com/watch?v=HusvGeEDU_U&list=PLRIWtICgwaX23jiqVByUs0bqhnalNTNZh&index=1 , by the blog post by Jay Conrod: https://www.jayconrod.com/posts/34/water-simulation-in-glsl, and Lecture 5 from Advanced Tools.  the OpenGL Tutorial: https://learnopengl.com/Lighting/Multiple-lights . Build in the mge engine: https://github.com/Flippo13/WaterShader
 
@@ -59,7 +63,7 @@ In the graph above you can see how the frame rate decreases (a higher frame time
 
 ##First Test
 
-To increase the amount of point lights that can be displayed at the same time without it impacting the frame rate, deferred rendering could be a solution: https://learnopengl.com/Advanced-Lighting/Deferred-Shading . 
+To increase the amount of point lights that can be displayed at the same time without it impacting the frame rate, deferred rendering could be a solution: https://learnopengl.com/Advanced-Lighting/Deferred-Shading . It would also be interesting to look at HDR to improve the realism of the lights. https://learnopengl.com/Advanced-Lighting/HDR . 
 
 ##Second Test
 
