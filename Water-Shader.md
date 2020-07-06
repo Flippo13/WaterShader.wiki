@@ -29,5 +29,17 @@ In the graph above you can see that the amount of lights has no effect on the fr
 
 In the graph above you can see that the frame time stays low up until 250 lights. If you look at the first graph it shows that it hit 6 ms at 233 and in this one it kept under 0 until 260. So getting the average frame time from a longer test sessions could be a good idea for a improvement. But this does show that between 233 and 260 is the maximum amount of lights the water can reflect before it really starts impacting the frame rate. 
 
+## Triangle Count Reflection Resolution
+
+This was done with a screen resolution of 1980 x 1080. For this test I checked how adding a large number of triangle impacts the frame time. I also checked per triangle count what the impact on the frame rate is with 3 different settings for the resolution of the reflection shader (256x256 , 800x800 , 1600x1600). The scene consist of 2 planes (one for the water and one for the terrain) with each 2048 triangles. So each test already starts with 4096 triangles. The extra triangles all come from the Suzanna mesh which has 968 triangles. 
+
+![](https://github.com/Flippo13/WaterShader/blob/master/images/refResCompare.png)
+
+In the image above you can see the effect of increasing the resolution of the reflection texture, to show this clear the refraction and distortion effect has been disabled. The higher the resolution the more pixels displayed, which makes the reflection more clear. 
+
+![](https://github.com/Flippo13/WaterShader/blob/master/images/frameTimePerTrianleCountperRefRes.png)
+
+In the graph above you can see how the frame rate decreases (a higher frame time) with the amount of triangles. There is also a increase of the frame time when you look at the higher resolutions. 
+
 
 
