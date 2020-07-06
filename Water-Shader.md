@@ -9,11 +9,11 @@
 
 ## Short Explanation
 
-Ever since I learned about shaders I have wanted to write my own water shader. As someone who has been sailing since a young age, the idea of simulating water appealed a lot to me. So I was very happy that I got to do it for this assignment. To make something look like water the main things you need are a plane , reflection, refraction and some moving waves. Both the reflection and refraction are made using FBOs (OpenGl tutorial: https://learnopengl.com/Advanced-OpenGL/Framebuffers). The reflection texture is rendered from a mirrored camera, which is mirrored from the plane. Because the plane object is on the xz plane all that had to be done to mirror the camera is to scale the viewMatrix with a y value of -1. The refraction texture is rendered from the normal camera position. Clip planes are used to render everything above water level from the reflection matrix and under water level for the refraction matrix. Because the 2 textures have to be attached to a FBO the scene gets rendered a total of 3 times. One for the reflection, one for the refraction and the last one that renderers the scene normally. The water animations and waves are done with a duduv map of which the uv coords get updated. With a normal map the water can reflect light. 
+Ever since I learned about shaders I have been interesting in trying to write my own water shader. As someone who has been sailing since a young age, the idea of simulating water appealed a lot to me. So I was very happy that I got to do it for this assignment. To make something look like water the main things you need are a plane , reflection, refraction and some moving waves add a blue color to it and it will like very realistic already. In my case both the reflection and refraction are made using FBOs (OpenGl tutorial: https://learnopengl.com/Advanced-OpenGL/Framebuffers). The reflection texture is rendered from a mirrored camera, which is mirrored from the plane. Because the plane object is on the xz plane all that had to be done to mirror the camera is to scale the viewMatrix with a y value of -1. The refraction texture is rendered from the normal camera position. Clip planes are used to render everything above water level from the reflection matrix and under water level for the refraction matrix. Because the 2 textures have to be attached to a FBO the scene gets rendered a total of 3 times. One for the reflection, one for the refraction and the last one that renderers the scene normally. The water animations and waves are done with a duduv map of which the uv coords get updated. With a normal map the water can reflect light from the wave instead of just from its surface. 
 
-**Evaluation Proposal** Implement water and reflection into OpenGL and look into its effect on Frame Time by changing its properties and the scene setup. 
+**Evaluation Proposal:** Implement water and reflection into OpenGL and look into its effect on Frame Time by changing its properties and the scene setup. 
 
-**About rendering water** Water simulation is widely used in video games and film. There are many ways to realistically render water. One example I particular enjoyed learning about was how Nintendo makes used of just scrolling textures to make cheap, but still good looking water in their games; https://www.youtube.com/watch?v=8rCRsOLiO7k&t=652s . 
+**About rendering water** Water simulation is widely used in video games and in film. There are many ways to realistically render water. One example I particular enjoyed learning about was how Nintendo makes used of just scrolling textures to make cheap, but still good looking water in their games; https://www.youtube.com/watch?v=8rCRsOLiO7k&t=652s . 
 Rendering water can also get way more complicated at my graduation company they used Triton to render their water. Which makes very realistic looking ocean water: https://sundog-soft.com/features/ocean-and-water-rendering-with-triton/ .
 
 # Resources on Water Shaders
@@ -68,4 +68,7 @@ To increase the amount of point lights that can be displayed at the same time wi
 ##Second Test
 
 Batch Rendering would be a good solution to increase the amount of triangles that can be visible at the same time. By implementing batch rendering it is possible to render a large amount of geometry in one draw call, instead of doing a draw call for each object. 
+
+
+**NEXT UP** Real time ocean shader! 
 
